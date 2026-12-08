@@ -23,6 +23,20 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
+  const [authHashError, setAuthHashError] = useState("");
+
+  useEffect(() => {
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const queryParams = new URLSearchParams(search);
+    const errMsg =
+      hashParams.get("error_description") ||
+      hashParams.get("error") ||
+      queryParams.get("error_description") ||
+      queryParams.get("error");
+    if (errMsg) {
+      setAuthHashError(errMsg.replace(/\+/g, " "));
+    }
+  }, [search]);
 
   useEffect(() => {
     if (!recovery && !loading && user && roles.length > 0) {
@@ -43,14 +57,14 @@ export default function Login() {
   }, [recovery]);
 
   useEffect(() => {
-    if (embedded || recovery || loading || user || window.location.hash) return;
+    if (embedded || recovery || loading || user || window.location.hash || authHashError) return;
     const from = document.referrer ? new URL(document.referrer) : null;
     const host = from?.origin === location.origin && !from.pathname.startsWith("/portal") && !/^\/(login|signup|reset-password)\/?$/.test(from.pathname)
       ? from : new URL("/", location.origin);
     host.searchParams.set("account", signup ? "signup" : "login");
     if (search) host.searchParams.set("accountQuery", search);
     window.location.replace(host.href);
-  }, [loading, user, recovery, signup, search]);
+  }, [loading, user, recovery, signup, search, authHashError]);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -68,11 +82,13 @@ export default function Login() {
         navigate("/login", { replace: true });
       } else if (signup) {
         if (next !== "/dashboard") sessionStorage.setItem("mrx-booking-continue", bookingSearch);
-        const { error } = await supabase.auth.signUp({
-          email: email.trim(), password, options: { emailRedirectTo: callback("/login") },
+        const { data, error } = await supabase.auth.signUp({
+          email: email.trim(), password, options: { emailRedirectTo: callback("/portal/login") },
         });
         if (error) throw error;
-        toast.success("Check your email to confirm your account.");
+        if (!data.session) {
+          toast.success("Check your email to confirm your account.");
+        }
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
         if (error) throw error;
@@ -89,7 +105,7 @@ export default function Login() {
     if (!email.trim()) { toast.error("Enter your email address first."); return; }
     setBusy(true);
     try {
-      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: callback("/login") });
+      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: callback("/portal/reset-password") });
       if (error) throw error;
       toast.success("If an account exists, a reset link will be sent.");
     } catch {
@@ -105,7 +121,13 @@ export default function Login() {
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: "google", options: { redirectTo: callback("/"), skipBrowserRedirect: embedded },
     });
-    if (error) toast.error(error.message);
+    if (error) {
+      toast.error(
+        /unsupported provider|not enabled/i.test(error.message)
+          ? "Google sign-in is not enabled yet. Use email and password."
+          : error.message
+      );
+    }
     else if (embedded && data.url) window.parent.location.assign(data.url);
   }
 
@@ -121,6 +143,7 @@ export default function Login() {
         </h1>
         {!signup && !recovery && <p className="text-center text-sm text-muted-foreground">Sign in to manage your bookings and vehicles.</p>}
         {isLocalDemo && <p role="status" className="rounded-lg border border-border bg-muted/40 p-2.5 text-xs text-muted-foreground">Local preview mode: enter any email &amp; password to test Customer sign-in, or <span className="font-medium text-foreground">admin@mrred.local</span> for Admin.</p>}
+        {authHashError && <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 p-2.5 text-xs text-destructive">{authHashError}</p>}
         {!supabase && <p role="status" className="text-sm text-muted-foreground">Account access is unavailable until this site connects to its service.</p>}
         <form className="space-y-4" onSubmit={submit}>
           {!recovery && <label className="block">Email address
