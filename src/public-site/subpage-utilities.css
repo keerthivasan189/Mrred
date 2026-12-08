@@ -1,0 +1,13 @@
+/* Auto-generated Subpage Utility Supplement (Prevents silent uncompiled Tailwind drops in EXTEND_EXISTING mode) */
+[data-mobile-menu-drawer="true"], #subpage-mobile-drawer { background-color: rgba(12, 12, 14, 0.98) !important; backdrop-filter: blur(16px) !important; -webkit-backdrop-filter: blur(16px) !important; z-index: 10000 !important; }
+.bg-zinc-950, .bg-zinc-950\/95, .bg-zinc-950\/90, .bg-neutral-950, .bg-slate-950 { background-color: rgba(12, 12, 15, 0.97) !important; }
+.bg-zinc-900, .bg-zinc-900\/90, .bg-zinc-900\/80, .bg-zinc-900\/70, .bg-zinc-900\/60, .bg-zinc-900\/50, .bg-zinc-900\/40 { background-color: rgba(22, 22, 27, 0.86) !important; }
+.bg-zinc-800, .bg-zinc-800\/80, .bg-zinc-800\/60 { background-color: rgba(39, 39, 46, 0.82) !important; }
+.border-zinc-800, .border-zinc-700, .border-white\/10, .border-white\/15 { border-color: rgba(255, 255, 255, 0.12) !important; }
+.text-zinc-100, .text-zinc-200 { color: #f4f4f5 !important; }
+.text-zinc-300, .text-zinc-400 { color: #a1a1aa !important; }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 640px) { .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sm\:flex-row { flex-direction: row; } }
+@media (min-width: 768px) { .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .md\:flex { display: flex !important; } .md\:hidden { display: none !important; } }
+@media (min-width: 1024px) { .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); } .lg\:col-span-5 { grid-column: span 5 / span 5; } .lg\:col-span-7 { grid-column: span 7 / span 7; } }
