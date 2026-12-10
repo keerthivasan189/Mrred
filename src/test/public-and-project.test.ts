@@ -119,8 +119,12 @@ describe("project configuration and public site integrity", () => {
   it("exposes all 10 public SPA routes with https://www.mrredosbservice.com canonicals", () => {
     expect(SITE_MANIFEST.canonicalBase).toBe("https://www.mrredosbservice.com");
     expect(SITE_MANIFEST.routes).toHaveLength(10);
+    expect(SITE_MANIFEST.seoKeywords.primary.length).toBeGreaterThan(0);
+    expect(SITE_MANIFEST.seoKeywords.secondary.length).toBeGreaterThan(0);
+    expect(SITE_MANIFEST.seoKeywords.lsi.length).toBeGreaterThan(0);
     for (const route of SITE_MANIFEST.routes) {
       expect(route.canonical.startsWith("https://www.mrredosbservice.com")).toBe(true);
+      expect(route.keywords.length).toBeGreaterThan(10);
     }
   });
 

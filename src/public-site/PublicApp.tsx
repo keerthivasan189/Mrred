@@ -96,6 +96,8 @@ export default function PublicApp() {
       document.title = meta.title;
       const descEl = document.querySelector('meta[name="description"]');
       if (descEl) descEl.setAttribute("content", meta.metaDescription);
+      const kwEl = document.querySelector('meta[name="keywords"]');
+      if (kwEl) kwEl.setAttribute("content", meta.keywords);
       const canonEl = document.querySelector('link[rel="canonical"]');
       if (canonEl) canonEl.setAttribute("href", meta.canonical);
     }

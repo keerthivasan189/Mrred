@@ -5,7 +5,10 @@ import type { Database } from './types';
 import { projectUrl, publicKey } from "@/lib/project";
 import { createLocalMockClient } from "./localMock";
 
-export const isLocalDemo = import.meta.env.DEV && !import.meta.env.VITEST && (!projectUrl || !publicKey);
+export const isLocalDemo =
+  import.meta.env.DEV &&
+  !import.meta.env.VITEST &&
+  (import.meta.env.VITE_LOCAL_AUTH === "true" || !projectUrl || !publicKey);
 
 export const supabase: SupabaseClient<Database> | null = projectUrl && publicKey
   ? createClient<Database>(projectUrl, publicKey, {
